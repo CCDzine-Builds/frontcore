@@ -16,6 +16,11 @@
 .entry-content,
 .entry-summary {
 	margin: var( --fct-entry-content--margin );
+
+	ul,
+	ol {
+		padding: var( --fct-content-list--margin, 0 1em );
+	}
 }
 
 .entry-content {

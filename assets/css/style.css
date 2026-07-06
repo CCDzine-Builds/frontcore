@@ -314,8 +314,8 @@ b, strong, optgroup {
   --fct-link-color--dark: #ffffff;
   --fct-link-action-color--dark: #eeeeee;
   --fct-box-border-color--dark: #555555;
-  --fct-sans-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --fct-serif-stack: "Hoefler Text", "Baskerville Old Face", Garamond, Times, "Times New Roman", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --fct-sans-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --fct-serif-stack: 'Hoefler Text', 'Baskerville Old Face', Garamond, Times, 'Times New Roman', serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --fct-fieldset--margin: 1em 0 0;
   --fct-fieldset--padding: 1em 1.5em;
   --fct-fieldset--border: solid 1px var( --fct-form--border-color );
@@ -1391,6 +1391,14 @@ h3 + .search-form {
 .entry-content,
 .entry-summary {
   margin: var(--fct-entry-content--margin);
+}
+.page-content ul,
+.page-content ol,
+.entry-content ul,
+.entry-content ol,
+.entry-summary ul,
+.entry-summary ol {
+  padding: var(--fct-content-list--margin, 0 1em);
 }
 
 .entry-content blockquote {
