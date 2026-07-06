@@ -226,11 +226,32 @@ function appearance_menu() {
 				unset( $submenu['themes.php'][ $customize_position ] );
 			}
 
-			if ( current_theme_supports( 'custom-header' ) && current_user_can( 'customize' ) ) {
+			// Unset Fonts entry.
+			if ( current_user_can( 'edit_theme_options' ) ) {
+				unset( $submenu['themes.php'][9] );
+			}
+
+			// Unset Patterns entry.
+			if (
+				! current_theme_supports( 'editor-styles' ) ||
+				! wp_theme_has_theme_json()
+			) {
+				unset( $submenu['themes.php'][6] );
+			}
+
+			// Unset Header entry.
+			if (
+				current_theme_supports( 'custom-header' ) &&
+				current_user_can( 'customize' )
+			) {
 				unset( $submenu['themes.php'][15] );
 			}
 
-			if ( current_theme_supports( 'custom-background' ) && current_user_can( 'customize' ) ) {
+			// Unset Background entry.
+			if (
+				current_theme_supports( 'custom-background' ) &&
+				current_user_can( 'customize' )
+			) {
 				unset( $submenu['themes.php'][20] );
 			}
 		}
@@ -247,6 +268,18 @@ function appearance_menu() {
 		'customize.php'
 	);
 
+	// Restore Fonts entry in a lower position.
+	add_submenu_page(
+		'themes.php',
+		__( 'Fonts', 'frontcore' ),
+		__( 'Fonts', 'frontcore' ),
+		'edit_theme_options',
+		'font-library.php',
+		'',
+		11
+	);
+
+	// Make customizer the top-level Appearance entry.
 	add_submenu_page(
 		'themes.php',
 		__( 'Customize', 'frontcore' ),
