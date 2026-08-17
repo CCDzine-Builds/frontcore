@@ -6,6 +6,8 @@
 /// @see includes/classes/backend/class-block-editor.php
 ///
 
+@use 'sass:color';
+
 // General colors.
 $white: #ffffff !default;
 $off_white: #eeeeee !default;
@@ -30,13 +32,13 @@ $success: $green !default;
 $body_bg: $white !default;
 $text_color: $dark_gray !default;
 $link_color: #0044aa !default;
-$link_action_color: lighten( $color: $link_color, $amount: 12% ) !default;
+$link_action_color: color.adjust( $link_color, $lightness: 12% ) !default;
 
 // Theme general colors: dark mode.
 $body_bg_dark: $near_black !default;
-$text_color_dark: darken( $color: $white, $amount: 6.5% ) !default;
+$text_color_dark: color.adjust( $white, $lightness: -6.5% ) !default;
 $link_color_dark: $text_color_dark !default;
-$link_action_color_dark: darken( $color: $link_color_dark, $amount: 12% ) !default;
+$link_action_color_dark: color.adjust( $link_color_dark, $lightness: -12% ) !default;
 
 /// Box colors: light mode.
 $box_background_color: inherit !default;
@@ -44,8 +46,8 @@ $box_border_color: $pale_gray !default;
 $box_text_color: inherit !default;
 
 /// Box colors: dark mode.
-$box_background_color_dark: lighten( $color: $body_bg_dark, $amount: 2.5% ) !default;
-$box_border_color_dark: lighten( $color: $body_bg_dark, $amount: 12% ) !default;
+$box_background_color_dark: color.adjust( $body_bg_dark, $lightness: 2.5% ) !default;
+$box_border_color_dark: color.adjust( $body_bg_dark, $lightness: 12% ) !default;
 $box_text_color_dark: inherit !default;
 
 // Form colors: light mode.
@@ -60,15 +62,15 @@ $form_checked: $link_action_color !default;
 $form_placeholder_color: $light_gray !default;
 
 // Form colors: dark mode.
-$form_background_color_dark: lighten( $color: $body_bg_dark, $amount: 5% ) !default;
-$form_border_color_dark: lighten( $color: $body_bg_dark, $amount: 25% ) !default;
+$form_background_color_dark: color.adjust( $body_bg_dark, $lightness: 5% ) !default;
+$form_border_color_dark: color.adjust( $body_bg_dark, $lightness: 25% ) !default;
 $form_text_color_dark: $text_color_dark !default;
 $form_action_background_color_dark: $form_background_color_dark !default;
 $form_action_border_color_dark: $link_action_color_dark !default;
 $form_action_text_color_dark: $text_color_dark !default;
 $form_focus_dark: $link_action_color_dark !default;
 $form_checked_dark: $link_action_color_dark !default;
-$form_placeholder_color_dark: lighten( $color: $form_background_color_dark, $amount: 40% ) !default;
+$form_placeholder_color_dark: color.adjust( $form_background_color_dark, $lightness: 40% ) !default;
 
 // Button colors: light mode.
 $button_background_color: $white !default;
@@ -88,9 +90,9 @@ $button_text_color_dark: $text_color_dark !default;
 $button_action_background_color_dark: $link_action_color_dark !default;
 $button_action_border_color_dark: $button_border_color_dark !default;
 $button_action_text_color_dark: $text_color !default;
-$button_disabled_background_color_dark: lighten( $color: $body_bg_dark, $amount: 5% ) !default !default;
+$button_disabled_background_color_dark: color.adjust( $body_bg_dark, $lightness: 5% ) !default !default;
 $button_disabled_border_color_dark: $button_border_color_dark !default;
-$button_disabled_text_color_dark: lighten( $color: $body_bg_dark, $amount: 25% ) !default;
+$button_disabled_text_color_dark: color.adjust( $body_bg_dark, $lightness: 25% ) !default;
 
 // Header colors: light mode.
 $header_bg_color: $body_bg !default;
@@ -111,10 +113,10 @@ $nav_link_bg_color: none !default;
 $nav_link_action_bg_color: none !default;
 $nav_link_color: $header_link_color !default;
 $nav_link_action_color: $header_link_action_color !default;
-$subnav_bg_color: darken( $color: $nav_bg_color, $amount: 5% ) !default;
-$subnav_border_color: darken( $color: $box_border_color, $amount: 5% ) !default;
+$subnav_bg_color: color.adjust( $nav_bg_color, $lightness: -5% ) !default;
+$subnav_border_color: color.adjust( $box_border_color, $lightness: -5% ) !default;
 $subnav_link_bg_color: none !default;
-$subnav_link_action_bg_color: lighten( $color: $nav_bg_color, $amount: 5% ) !default;
+$subnav_link_action_bg_color: color.adjust( $nav_bg_color, $lightness: 5% ) !default;
 $subnav_text_color: $nav_text_color !default;
 $subnav_link_color: $nav_link_color !default;
 $subnav_link_action_color: $nav_link_action_color !default;
@@ -126,10 +128,10 @@ $nav_link_bg_color_dark: none !default;
 $nav_link_action_bg_color_dark: none !default;
 $nav_link_color_dark: $header_link_color_dark !default;
 $nav_link_action_color_dark: $header_link_action_color_dark !default;
-$subnav_bg_color_dark: lighten( $color: $nav_bg_color_dark, $amount: 12% ) !default;
-$subnav_border_color_dark: darken( $color: $box_border_color_dark, $amount: 5% ) !default;
+$subnav_bg_color_dark: color.adjust( $nav_bg_color_dark, $lightness: 12% ) !default;
+$subnav_border_color_dark: color.adjust( $box_border_color_dark, $lightness: -5% ) !default;
 $subnav_link_bg_color_dark: none !default;
-$subnav_link_action_bg_color_dark: lighten( $color: $nav_bg_color_dark, $amount: 25% ) !default;
+$subnav_link_action_bg_color_dark: color.adjust( $nav_bg_color_dark, $lightness: 25% ) !default;
 $subnav_text_color_dark: $nav_text_color_dark !default;
 $subnav_link_color_dark: $nav_link_color_dark !default;
 $subnav_link_action_color_dark: $nav_link_color_dark !default;

@@ -14,6 +14,11 @@ namespace FrontCore\Tags;
 use FrontCore\Classes\Vendor as Vendor,
 	FrontCore\Customize      as Customize;
 
+// Access namespaced functions.
+use function FrontCore\{
+	Layout\use_header
+};
+
 // Restrict direct access.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,6 +36,42 @@ function setup() {
 	$ns = function( $function ) {
 		return __NAMESPACE__ . "\\$function";
 	};
+
+	// Customize the language attributes tag.
+	add_filter( 'language_attributes', function( $output, $doctype ) {
+
+		$atts = [];
+
+		// Language direction.
+		if ( function_exists( 'is_rtl' ) ) {
+			if ( is_rtl() ) {
+				$atts[] = 'dir="rtl"';
+				$atts[] = 'data-site-dir="rtl"';
+			} else {
+				$atts[] = 'dir="ltr"';
+				$atts[] = 'data-site-dir="ltr"';
+			}
+		} else {
+			$atts[] = 'dir="auto"';
+			$atts[] = 'data-site-dir="auto"';
+		}
+
+		// Language BCP 47 tag.
+		$lang = get_bloginfo( 'language' );
+		if ( $lang ) {
+			$atts[] = 'lang="' . esc_attr( $lang ) . '"';
+			$atts[] = 'data-site-lang="' . esc_attr( $lang ) . '"';
+		} else {
+
+			// CMS default.
+			$atts[] = 'lang="en_US"';
+			$atts[] = 'data-site-lang="en_US"';
+		}
+
+		$output = implode( ' ', $atts );
+		return $output;
+
+	}, 10, 2 );
 
 	// Add classes to previous posts link.
 	add_filter( 'previous_posts_link_attributes', function() {
@@ -453,14 +494,25 @@ function get_body_class( $class = '' ) {
 	// Add class for the static front page.
 	if ( is_front_page() && 'page' == get_option( 'show_on_front' ) ) {
 		$classes[] = 'static-front';
-		}
+	}
+
+	// Page header style.
+	if ( 'full' == use_header() ) {
+		$classes[] = 'cover-full';
+	} elseif ( 'wide' == use_header() ) {
+		$classes[] = 'cover-wide';
+	} else {
+		$classes[] = 'cover-default';
+	}
 
 	// Adds a class of no-sidebar when there is no default sidebar present.
 	if (
 		is_page_template( [
 			FCT_TMPL_DIR . '/front-page-content-only.php',
 			FCT_TMPL_DIR . '/no-sidebar.php',
-			FCT_TMPL_DIR . '/no-sidebar-no-featured.php'
+			FCT_TMPL_DIR . '/no-sidebar-no-featured.php',
+			FCT_TMPL_DIR . '/featured-full-no-sidebar.php',
+			FCT_TMPL_DIR . '/featured-wide-no-sidebar.php'
 		] )
 	) {
 		$classes[] = 'no-sidebar';
@@ -631,11 +683,28 @@ function content_template() {
 
 		// Static front page template.
 		if ( 'page' == get_option( 'show_on_front' ) && is_front_page() ) {
-			$template = 'content-front-page' . $acf->suffix();
+
+			if ( 'full' == use_header() ) {
+				$template = 'content-page-featured-full' . $acf->suffix();
+			} elseif ( 'wide' == use_header() ) {
+				$template = 'content-page-featured-wide' . $acf->suffix();
+			} else {
+				$template = 'content-front-page' . $acf->suffix();
+			}
 
 		} elseif ( is_page_template( FCT_TMPL_DIR . '/page-builder.php' ) ) {
 
 			$template = 'content-builder';
+
+		/**
+		 * Featured image page templates and
+		 * featured image theme options, including
+		 * wide headers and full-screen headers.
+		 */
+		} elseif ( 'full' == use_header() ) {
+			$template = 'content-page-featured-full' . $acf->suffix();
+		} elseif ( 'wide' == use_header() ) {
+			$template = 'content-page-featured-wide' . $acf->suffix();
 
 		// Look for `content-{$post-type}.php` template.
 		} else {
@@ -669,6 +738,120 @@ function content_template() {
 
 	// Get the content template part.
 	return get_template_part( FCT_PARTS_DIR . '/content/' . $template );
+}
+
+/**
+ * Page heading
+ *
+ * @since  1.0.0
+ * @return string
+ */
+function page_heading() {
+
+	$text = '';
+	if ( is_archive() ) {
+		$text = get_the_archive_title();
+	}
+	if ( is_singular() && post_type_supports( get_post_type( get_the_ID() ), 'title' ) ) {
+		$text = get_the_title( get_the_ID() );
+	}
+	return apply_filters( 'fct_page_headming', $text );
+}
+
+/**
+ * Page description
+ *
+ * @since  1.0.0
+ * @return string
+ */
+function page_description() {
+
+	// Site description (tagline).
+	$site_desc = wp_strip_all_tags( get_bloginfo( 'description' ) );
+
+	// Get options.
+	$blog_desc = get_option( 'meta_description_blog_index', '' );
+
+	// Get the manual excerpt from the metabox.
+	$manual_excerpt = '';
+	if (
+		is_singular( get_post_type( get_the_ID() ) ) &&
+		post_type_supports( get_post_type( get_the_ID() ), 'excerpt' )
+		)
+	{
+		// Get the manual excerpt from the metabox.
+		$manual_excerpt = get_post( get_the_ID() )->post_excerpt;
+	}
+
+	// Auto excerpt from content as a fallback.
+	$auto_excerpt = wp_strip_all_tags( wp_trim_words( get_the_content(), 40, '&hellp;' ) );
+
+	$search = apply_filters(
+		'meta_description_search_results',
+		wp_strip_all_tags(
+			sprintf(
+				'%s %s',
+				__( 'Showing search results for', 'sitecore' ),
+				get_search_query()
+			)
+		)
+	);
+
+	if ( is_home() ) {
+
+		if ( 'posts' == get_option( 'show_on_front' ) ) {
+
+			if ( ! empty( $blog_desc && ! ctype_space( $blog_desc ) ) ) {
+				$text = $blog_desc;
+
+			} elseif ( ! empty( $site_desc && ! ctype_space( $site_desc ) ) ) {
+				$text = $site_desc;
+			}
+
+		} elseif ( ! empty( get_option( 'page_for_posts' ) ) ) {
+
+			if ( has_excerpt( get_option( 'page_for_posts' ) ) ) {
+				$manual_excerpt = get_post( get_option( 'page_for_posts' ) )->post_excerpt;
+
+				if ( ! ctype_space( $manual_excerpt ) ) {
+					$text = wp_strip_all_tags( $manual_excerpt );
+				}
+
+			} elseif ( ! empty( $site_desc && ! ctype_space( $site_desc ) ) ) {
+				$text = $site_desc;
+			}
+		}
+
+	} elseif ( 'page' == get_option( 'show_on_front' ) && is_front_page() ) {
+
+		if (
+			'excerpt' === get_option( 'meta_description_front_page' ) &&
+			has_excerpt( get_option( 'page_on_front' ) ) &&
+			! ctype_space( $manual_excerpt )
+		) {
+			$text = wp_strip_all_tags( $manual_excerpt );
+
+		} elseif ( ! empty( $site_desc ) && ! ctype_space( $site_desc ) ) {
+			$text = $site_desc;
+		}
+
+	} elseif ( is_search() ) {
+		$text = $search;
+
+	} elseif ( has_excerpt() && ! ctype_space( $manual_excerpt ) ) {
+		$text = wp_strip_all_tags( $manual_excerpt );
+
+	} elseif ( ! empty( $auto_excerpt ) ) {
+		$text = $auto_excerpt;
+
+	} elseif ( is_404() ) {
+		$text = __( '404 Error: Not Found', 'sitecore' );
+
+	} else {
+		$text = '';
+	}
+
+	return apply_filters( 'fct_page_description', $text );
 }
 
 /**

@@ -17,15 +17,14 @@ audio, canvas, progress, video {
 }
 
 html {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
   overflow-y: scroll;
   font: 1rem system-ui, sans-serif;
-  tab-size: 4;
+  -moz-tab-size: 4;
+    -o-tab-size: 4;
+       tab-size: 4;
   hanging-punctuation: first allow-end last;
   word-break: break-word;
-  -ms-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   -moz-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -35,18 +34,13 @@ html {
 }
 
 body {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
   font-size: inherit;
   line-height: 1;
 }
 
 *, *:before, *:after {
-  -webkit-box-sizing: inherit;
-  -moz-box-sizing: inherit;
   box-sizing: inherit;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
@@ -60,6 +54,7 @@ img, object, embed, video {
 
 img {
   height: auto;
+  max-inline-size: 100%;
   -ms-interpolation-mode: bicubic;
   border: 0;
 }
@@ -67,8 +62,6 @@ img {
 hr {
   display: block;
   width: 100%;
-  -webkit-box-sizing: content-box;
-  -moz-box-sizing: content-box;
   box-sizing: content-box;
   height: 0;
   border: 0;
@@ -128,22 +121,7 @@ input::-webkit-inner-spin-button {
   opacity: 1;
 }
 
-*::-webkit-input-placeholder {
-  color: #888;
-  opacity: 1;
-}
-
-*:-ms-input-placeholder {
-  color: #888;
-  opacity: 1;
-}
-
 *::-moz-placeholder {
-  color: #888;
-  opacity: 1;
-}
-
-*::-ms-input-placeholder {
   color: #888;
   opacity: 1;
 }

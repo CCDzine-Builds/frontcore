@@ -293,7 +293,6 @@
   min-width: 160px;
   background-color: var(--fct-main-subnav--bg-color);
   border: solid 1px var(--fct-main-subnav--border-color, var(--fct-box-border-color));
-  -webkit-box-shadow: 0 3px 3px rgba(0, 0, 0, 0.2);
   box-shadow: 0 3px 3px rgba(0, 0, 0, 0.2);
   color: var(--fct-main-subnav--text-color, inherit);
 }

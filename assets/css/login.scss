@@ -2,11 +2,10 @@
 /// Login styles
 ///
 
-@import 'modules/_reset';
+@import 'partials/_reset';
 @import 'modules/_colors';
 @import 'modules/_root';
 @import 'modules/_typography';
-@import 'modules/_layout';
 
 .login {
 	background: var( --fct-bg-color );

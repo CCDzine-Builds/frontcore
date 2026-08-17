@@ -151,26 +151,16 @@ select {
 }
 
 option {
-  appearance: none;
-}
-
-*::-webkit-input-placeholder {
-  color: var(--fct-form--placeholder-color);
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
 }
 
 *::-o-placeholder {
   color: var(--fct-form--placeholder-color);
 }
 
-*:-moz-placeholder {
-  color: var(--fct-form--placeholder-color);
-}
-
 *::-moz-placeholder {
-  color: var(--fct-form--placeholder-color);
-}
-
-*:-ms-input-placeholder {
   color: var(--fct-form--placeholder-color);
 }
 
@@ -179,11 +169,7 @@ option {
 }
 
 .search-form {
-  display: -webkit-box;
-  display: -moz-box;
-  display: -ms-flexbox;
   display: var(--fct-searchform--wrapper--display, flex);
-  -ms-flex-wrap: nowrap;
   flex-wrap: var(--fct-searchform--wrapper--flex-wrap, nowrap);
   margin: var(--fct-searchform--wrapper--margin, 1em 0);
 }

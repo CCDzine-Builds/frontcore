@@ -54,30 +54,29 @@ $disable = $options ? in_array( 'disable_header', $options, true ) : false;
 				Tags\nav_aside_branding();
 		} ?>
 	</div>
-
-	<?php if ( 'never' != $header_image ) :
-
-	if (
-		'always' == $header_image ||
-		( 'enable_per'  == $header_image && true  == $enable ) ||
-		( 'disable_per' == $header_image && false == $disable )
-	) :
-	?>
-	<div class="site-header-image" role="presentation">
-		<figure>
-			<?php
-			if ( has_header_image( get_current_blog_id() ) ) {
-				$attributes = [
-					'alt'  => ''
-				];
-				the_header_image_tag( $attributes );
-			} else {
-				echo sprintf(
-					'<img src="%1s" alt="" width="2048" height="878" />',
-					esc_attr( get_theme_file_uri( '/assets/images/default-header.jpg' ) )
-				);
-			} ?>
-		</figure>
-	</div>
-	<?php endif; endif; ?>
 </header>
+<?php if ( 'never' != $header_image ) :
+
+if (
+	'always' == $header_image ||
+	( 'enable_per'  == $header_image && true  == $enable ) ||
+	( 'disable_per' == $header_image && false == $disable )
+) :
+?>
+<div class="site-header-image" role="presentation">
+	<figure>
+		<?php
+		if ( has_header_image( get_current_blog_id() ) ) {
+			$attributes = [
+				'alt'  => ''
+			];
+			the_header_image_tag( $attributes );
+		} else {
+			echo sprintf(
+				'<img src="%1s" alt="" width="2048" height="878" />',
+				esc_attr( get_theme_file_uri( '/assets/images/default-header.jpg' ) )
+			);
+		} ?>
+	</figure>
+</div>
+<?php endif; endif; ?>

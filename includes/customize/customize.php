@@ -536,6 +536,29 @@ function customize_register( $wp_customize ) {
 		]
 	) );
 
+	// Header image style.
+	$wp_customize->add_setting( 'fct_header_image_style', [
+		'default'	        => 'default',
+		'sanitize_callback' => $ns( 'header_image_style' )
+	] );
+	$wp_customize->add_control( new \WP_Customize_Control(
+		$wp_customize,
+		'fct_header_image_style',
+		[
+			'priority'    => 10,
+			'section'     => 'fct_header_display_section',
+			'settings'    => 'fct_header_image_style',
+			'label'       => __( 'Header Image Style', 'frontcore' ),
+			'description' => __( 'Choose the default style of the header image on static pages. This may be overridden by page template.', 'frontcore' ),
+			'type'        => 'select',
+			'choices'     => [
+				'full'    => __( 'Full Screen', 'frontcore' ),
+				'wide'    => __( 'Full Width', 'frontcore' ),
+				'default' => __( 'Default', 'frontcore' )
+			]
+		]
+	) );
+
 	// Main navigation location.
 	$wp_customize->add_setting( 'fct_nav_location', [
 		'default'	        => 'aside',
@@ -704,6 +727,23 @@ function header_image( $input ) {
 		return $input;
 	}
 	return 'always';
+}
+
+/**
+ * Header image style
+ *
+ * @since  1.0.0
+ * @param  $input
+ * @return string Returns the theme mod.
+ */
+function header_image_style( $input ) {
+
+	$valid = [ 'full', 'wide', 'default' ];
+
+	if ( in_array( $input, $valid ) ) {
+		return $input;
+	}
+	return 'default';
 }
 
 /**

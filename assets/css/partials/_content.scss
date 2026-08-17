@@ -2,7 +2,7 @@
 /// Main content styles
 ///
 
-@import '../modules/_icons';
+@use '../modules/_icons' as icons;
 
 .sticky {
 	display: block;
@@ -40,7 +40,7 @@
 					background-repeat: no-repeat;
 					margin: var( --fct-blockquote--icon--margin--before );
 					background-position: var( --fct-blockquote--icon--background-position--before, left center );
-					background-image: var( --fct-blockquote--icon-image--before, url( $blockquote_icon_image_before ) );
+					background-image: var( --fct-blockquote--icon-image--before, url( icons.$blockquote_icon_image_before ) );
 				}
 			}
 
@@ -54,7 +54,7 @@
 					background-repeat: no-repeat;
 					margin: var( --fct-blockquote--icon--margin--after );
 					background-position: var( --fct-blockquote--icon--background-position--after, right center );
-					background-image: var( --fct-blockquote--icon-image--after, url( $blockquote_icon_image_after ) );
+					background-image: var( --fct-blockquote--icon-image--after, url( icons.$blockquote_icon_image_after ) );
 				}
 			}
 		}

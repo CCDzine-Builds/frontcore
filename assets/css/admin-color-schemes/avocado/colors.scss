@@ -2,16 +2,16 @@
 /// Avocado admin color scheme
 ///
 
-@import '_layout';
+@use 'sass:color';
 
 // Variables
 $body_bg_color: #f6f6f6;
 $body_color: #3c3c3c;
 $link_color: #557d00;
-$link_action_color: lighten( $color: $link_color, $amount: 7% );
+$link_action_color: color.adjust( $link_color, $lightness: 7% );
 $button_color: #ffffff;
 $button_bg_color: #7d4722;
-$button_bg_action_color: lighten( $color: $button_bg_color, $amount: 5% );
+$button_bg_action_color: color.adjust( $button_bg_color, $lightness: 5% );
 $button_border_color: #7d4722;
 $button_border_action_color: $button_border_color;
 

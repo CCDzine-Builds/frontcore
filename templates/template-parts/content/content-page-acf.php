@@ -1,7 +1,6 @@
 <?php
 /**
- * ACF content template for no posts in blog, archives
- * or in search results
+ * ACF content template for post type: page
  *
  * Used if the Advanced Custom Fields plugin is active.
  *

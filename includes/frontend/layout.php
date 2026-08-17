@@ -64,6 +64,63 @@ function navigation_main() {
 }
 
 /**
+ * Use header type
+ *
+ * Checks if the wide or full-screen featured
+ * image header should be used over the default.
+ *
+ * Returns only `default` for anything other
+ * than the `page` post type.
+ *
+ * @since  1.0.0
+ * @return string
+ */
+function use_header() {
+
+	$header = 'default';
+
+	if ( is_page() && ! is_page_template( FCT_TMPL_DIR . '/page-builder.php' ) ) {
+
+		if ( 'full' == Customize\header_image_style( get_theme_mod( 'fct_header_image_style' ) ) ) {
+			if ( ! is_page_template( [
+				FCT_TMPL_DIR . '/featured-wide.php',
+				FCT_TMPL_DIR . '/featured-wide-no-sidebar.php',
+				FCT_TMPL_DIR . '/no-featured.php',
+				FCT_TMPL_DIR . '/no-sidebar-no-featured.php'
+			] ) ) {
+				$header = 'full';
+			}
+		}
+
+		if ( 'wide' == Customize\header_image_style( get_theme_mod( 'fct_header_image_style' ) ) ) {
+			if ( ! is_page_template( [
+				FCT_TMPL_DIR . '/featured-full.php',
+				FCT_TMPL_DIR . '/featured-full-no-sidebar.php',
+				FCT_TMPL_DIR . '/no-featured.php',
+				FCT_TMPL_DIR . '/no-sidebar-no-featured.php'
+			] ) ) {
+				$header = 'wide';
+			}
+		}
+
+		if ( is_page_template( [
+			FCT_TMPL_DIR . '/featured-full.php',
+			FCT_TMPL_DIR . '/featured-full-no-sidebar.php'
+		] ) ) {
+			$header = 'full';
+		}
+
+		if ( is_page_template( [
+			FCT_TMPL_DIR . '/featured-wide.php',
+			FCT_TMPL_DIR . '/featured-wide-no-sidebar.php'
+		] ) ) {
+			$header = 'wide';
+		}
+	}
+	return $header;
+}
+
+/**
  * Load default header
  *
  * @since  1.0.0
@@ -82,10 +139,18 @@ function page_header() {
 	 * because it is common for a project to have a front page header
 	 * that is bigger & bolder than those of subsequent pages.
 	 */
-	if ( is_front_page() ) {
+	if ( is_front_page() && 'full' == use_header() ) {
+		get_template_part( FCT_PARTS_DIR . '/header/header-full' . $acf->suffix() );
+	} elseif ( is_front_page() && 'wide' == use_header() ) {
+		get_template_part( FCT_PARTS_DIR . '/header/header-wide' . $acf->suffix() );
+	} elseif ( is_front_page() ) {
 		get_template_part( FCT_PARTS_DIR . '/header/header-front-page' . $acf->suffix() );
 	} elseif ( is_page_template( FCT_TMPL_DIR . '/page-builder.php' ) ) {
 		get_template_part( FCT_PARTS_DIR . '/header/header-builder' );
+	} elseif ( 'full' == use_header() ) {
+		get_template_part( FCT_PARTS_DIR . '/header/header-full' . $acf->suffix() );
+	} elseif ( 'wide' == use_header() ) {
+		get_template_part( FCT_PARTS_DIR . '/header/header-wide' . $acf->suffix() );
 	} else {
 		get_template_part( FCT_PARTS_DIR . '/header/header-default' . $acf->suffix() );
 	}
