@@ -12,9 +12,9 @@ Develop site-specific themes for ClassicPress and WordPress.
 ![No PHP Composer](https://img.shields.io/badge/Composer-nope-f49a36.svg?style=flat-square)
 ![Never AMP](https://img.shields.io/badge/AMP-Hell%20no!-005af0.svg?style=flat-square)
 
-See [Site Core Plugin](https://github.com/ControlledChaos/sitecore) for a site-specific ClassicPress/WordPress starter plugin designed to work with Front Core.
+See [Site Core Plugin](https://github.com/CCDzine-Builds/sitecore) for a site-specific ClassicPress/WordPress starter plugin designed to work with Front Core.
 
-![Front Core Screenshot](https://raw.githubusercontent.com/ControlledChaos/frontcore/master/screenshot.jpg)
+![Front Core Screenshot](https://raw.githubusercontent.com/CCDzine-Builds/frontcore/master/screenshot.jpg)
 
 ## Requirements
 

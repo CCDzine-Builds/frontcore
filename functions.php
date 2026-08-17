@@ -7,7 +7,7 @@
  * @package    Front_Core
  * @subpackage Functions
  * @since      1.0.0
- * @link       https://github.com/ControlledChaos/frontcore
+ * @link       https://github.com/CCDzine-Builds/frontcore
  */
 
 /**
@@ -102,7 +102,7 @@
  *    This boilerplate theme was developed along with a boilerplate plugin.
  *    Replace the directory and core filename of your companion plugin in
  *    the `includes/config.php` file.
- *    @link https://github.com/ControlledChaos/sitecore
+ *    @link https://github.com/CCDzine-Builds/sitecore
  *
  * 9. Activation and deactivation
  *    Check the activation and deactivation classes for sample methods.

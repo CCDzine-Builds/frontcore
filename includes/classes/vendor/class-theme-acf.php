@@ -22,7 +22,7 @@
  * throughout the template files is `suffix()`.
  *
  * @see `includes/classes/vendor/class-plugin.php`
- * @link https://github.com/ControlledChaos/sitecore
+ * @link https://github.com/CCDzine-Builds/sitecore
  */
 
 namespace FrontCore\Classes\Vendor;

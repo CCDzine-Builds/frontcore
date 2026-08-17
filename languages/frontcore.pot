@@ -240,11 +240,11 @@ msgid "Header Layout"
 msgstr ""
 
 #. Author URI of the theme
-msgid "https://github.com/ControlledChaos"
+msgid "https://github.com/CCDzine-Builds"
 msgstr ""
 
 #. URI of the theme
-msgid "https://github.com/ControlledChaos/frontcore"
+msgid "https://github.com/CCDzine-Builds/frontcore"
 msgstr ""
 
 #: includes/classes/customizer/class-customizer.php:75

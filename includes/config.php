@@ -95,7 +95,7 @@ define( 'FCT_URL', $theme_url );
  * Variables used refer to the companion starter plugin for
  * this starter theme. Change for your plugin.
  *
- * @link https://github.com/ControlledChaos/sitecore
+ * @link https://github.com/CCDzine-Builds/sitecore
  *
  * @example ```if ( FCT_COMPANION ) {
  *     // Execute code.
