@@ -23,6 +23,7 @@ $yellow: #f8ce30 !default;
 $green: #4b9960 !default;
 $blue: #0000ff !default;
 $violet:  #551a8b !default;
+$pink: #ff55dd !default;
 $error: $red !default;
 $notify: $orange !default;
 $warning: $yellow !default;
@@ -90,7 +91,7 @@ $button_text_color_dark: $text_color_dark !default;
 $button_action_background_color_dark: $link_action_color_dark !default;
 $button_action_border_color_dark: $button_border_color_dark !default;
 $button_action_text_color_dark: $text_color !default;
-$button_disabled_background_color_dark: color.adjust( $body_bg_dark, $lightness: 5% ) !default !default;
+$button_disabled_background_color_dark: color.adjust( $body_bg_dark, $lightness: 5% ) !default;
 $button_disabled_border_color_dark: $button_border_color_dark !default;
 $button_disabled_text_color_dark: color.adjust( $body_bg_dark, $lightness: 25% ) !default;
 
