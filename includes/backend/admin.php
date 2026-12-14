@@ -267,28 +267,6 @@ function appearance_menu() {
 		),
 		'customize.php'
 	);
-
-	// Restore Fonts entry in a lower position.
-	add_submenu_page(
-		'themes.php',
-		__( 'Fonts', 'frontcore' ),
-		__( 'Fonts', 'frontcore' ),
-		'edit_theme_options',
-		'font-library.php',
-		'',
-		11
-	);
-
-	// Make customizer the top-level Appearance entry.
-	add_submenu_page(
-		'themes.php',
-		__( 'Customize', 'frontcore' ),
-		__( 'Customize', 'frontcore' ),
-		'customize',
-		$customize_url,
-		'',
-		-1
-	);
 }
 
 /**
