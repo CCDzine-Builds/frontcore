@@ -14,7 +14,7 @@ Develop site-specific themes for ClassicPress and WordPress.
 
 See [Site Core Plugin](https://github.com/CCDzine-Builds/sitecore) for a site-specific ClassicPress/WordPress starter plugin designed to work with Front Core.
 
-![Front Core Screenshot](https://raw.githubusercontent.com/CCDzine-Builds/frontcore/master/screenshot.jpg)
+![Front Core Cover](https://raw.githubusercontent.com/CCDzine-Builds/frontcore/master/cover.jpg)
 
 ## Requirements
 
